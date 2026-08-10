@@ -8,9 +8,9 @@
 
 <style>
 
-/* =========================================================
+/* =====================================================
    BASIC
-========================================================= */
+===================================================== */
 
 * {
     margin: 0;
@@ -32,7 +32,7 @@ body {
     background:
         radial-gradient(
             circle at 15% 20%,
-            rgba(255,255,255,.65),
+            rgba(255,255,255,.7),
             transparent 25%
         ),
         radial-gradient(
@@ -49,31 +49,23 @@ body {
 }
 
 
-/* =========================================================
+/* =====================================================
    FALLING EMOJIS
-========================================================= */
+===================================================== */
 
 #emojiContainer {
     position: fixed;
     inset: 0;
-
     pointer-events: none;
-
     overflow: hidden;
-
     z-index: 1;
 }
 
 .fallingEmoji {
     position: absolute;
-
     top: -60px;
-
-    animation:
-        fall linear forwards;
-
+    animation: fall linear forwards;
     opacity: .8;
-
     user-select: none;
 }
 
@@ -83,7 +75,6 @@ body {
         transform:
             translateY(-60px)
             rotate(0deg);
-
         opacity: 0;
     }
 
@@ -95,23 +86,20 @@ body {
         transform:
             translateY(110vh)
             rotate(360deg);
-
         opacity: 0;
     }
 }
 
 
-/* =========================================================
+/* =====================================================
    SCREENS
-========================================================= */
+===================================================== */
 
 .screen {
     position: absolute;
-
     inset: 0;
 
     display: flex;
-
     justify-content: center;
     align-items: center;
 
@@ -134,25 +122,19 @@ body {
 
 .screen.active {
     opacity: 1;
-
     visibility: visible;
-
     transform: scale(1);
 }
 
 .content {
     width: min(100%, 1100px);
-
     text-align: center;
-
     position: relative;
-
     z-index: 10;
 }
 
 .glass {
-    background:
-        rgba(255,255,255,.52);
+    background: rgba(255,255,255,.52);
 
     border:
         1px solid
@@ -165,28 +147,22 @@ body {
         inset 0 1px 0
         rgba(255,255,255,.8);
 
-    backdrop-filter:
-        blur(15px);
-
-    -webkit-backdrop-filter:
-        blur(15px);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
 
     border-radius: 30px;
 }
 
 
-/* =========================================================
+/* =====================================================
    BUTTON
-========================================================= */
+===================================================== */
 
 .btn {
     border: none;
-
     outline: none;
 
-    padding:
-        14px 32px;
-
+    padding: 14px 32px;
     margin-top: 28px;
 
     border-radius: 50px;
@@ -201,7 +177,6 @@ body {
     color: white;
 
     font-size: 17px;
-
     font-weight: 700;
 
     cursor: pointer;
@@ -211,10 +186,6 @@ body {
         rgba(217,27,104,.3);
 
     transition: .25s;
-
-    position: relative;
-
-    overflow: hidden;
 }
 
 .btn:hover {
@@ -228,20 +199,17 @@ body {
 }
 
 .btn:active {
-    transform:
-        scale(.95);
+    transform: scale(.95);
 }
 
 
-/* =========================================================
+/* =====================================================
    SCREEN 1
-========================================================= */
+===================================================== */
 
 .intro-card {
     padding: 60px 35px;
-
     max-width: 720px;
-
     margin: auto;
 
     animation:
@@ -253,45 +221,36 @@ body {
 @keyframes introFloat {
 
     0%,100% {
-        transform:
-            translateY(0);
+        transform: translateY(0);
     }
 
     50% {
-        transform:
-            translateY(-10px);
+        transform: translateY(-10px);
     }
 }
 
 .heart-big {
     font-size: 75px;
-
-    animation:
-        heartbeat 1.4s infinite;
-
+    animation: heartbeat 1.4s infinite;
     margin-bottom: 20px;
 }
 
 @keyframes heartbeat {
 
     0%,100% {
-        transform:
-            scale(1);
+        transform: scale(1);
     }
 
     15% {
-        transform:
-            scale(1.15);
+        transform: scale(1.15);
     }
 
     30% {
-        transform:
-            scale(1);
+        transform: scale(1);
     }
 
     45% {
-        transform:
-            scale(1.12);
+        transform: scale(1.12);
     }
 }
 
@@ -304,7 +263,6 @@ body {
         );
 
     color: #9d1958;
-
     margin-bottom: 20px;
 }
 
@@ -317,14 +275,13 @@ body {
         );
 
     color: #8a3b5d;
-
     line-height: 1.6;
 }
 
 
-/* =========================================================
+/* =====================================================
    SCREEN 2
-========================================================= */
+===================================================== */
 
 .screen-title {
     font-size:
@@ -335,37 +292,26 @@ body {
         );
 
     color: #94164f;
-
     margin-bottom: 35px;
-
-    text-shadow:
-        0 4px 15px
-        rgba(148,22,79,.12);
 }
 
 .wish-area {
     display: flex;
-
     justify-content: center;
     align-items: center;
-
     gap: 28px;
-
     flex-wrap: wrap;
 }
 
 
-/* =========================================================
+/* =====================================================
    WISH CARDS
-========================================================= */
+===================================================== */
 
 .wish-card {
     width: 280px;
-
     height: 370px;
-
     perspective: 1200px;
-
     cursor: pointer;
 }
 
@@ -375,38 +321,26 @@ body {
 
     position: relative;
 
-    transform-style:
-        preserve-3d;
+    transform-style: preserve-3d;
 
     transition:
         transform .9s
-        cubic-bezier(
-            .2,
-            .8,
-            .2,
-            1
-        );
+        cubic-bezier(.2,.8,.2,1);
 }
 
-.wish-card.open
-.card-inner {
-    transform:
-        rotateY(180deg);
+.wish-card.open .card-inner {
+    transform: rotateY(180deg);
 }
 
 .card-front,
 .card-back {
     position: absolute;
-
     inset: 0;
 
     border-radius: 25px;
 
-    backface-visibility:
-        hidden;
-
-    -webkit-backface-visibility:
-        hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
 
     overflow: hidden;
 }
@@ -422,19 +356,15 @@ body {
             #ffb9d5
         );
 
-    border:
-        5px solid white;
+    border: 5px solid white;
 
     box-shadow:
         0 18px 40px
         rgba(140,20,75,.25);
 
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
-
     align-items: center;
 }
 
@@ -442,15 +372,11 @@ body {
     content: "♥";
 
     position: absolute;
-
     top: 12px;
-
     left: 18px;
 
     font-size: 32px;
-
     color: white;
-
     opacity: .8;
 }
 
@@ -458,40 +384,31 @@ body {
     content: "♥";
 
     position: absolute;
-
     bottom: 12px;
-
     right: 18px;
 
     font-size: 32px;
-
     color: white;
-
     opacity: .8;
 }
 
 .card-number {
     position: absolute;
-
     top: 14px;
-
     right: 18px;
 
     color: white;
-
     font-size: 18px;
-
     font-weight: bold;
 }
 
 
-/* =========================================================
-   LIVE MEME
-========================================================= */
+/* =====================================================
+   MEMES
+===================================================== */
 
 .meme-frame {
     width: 215px;
-
     height: 215px;
 
     border-radius: 24px;
@@ -509,9 +426,7 @@ body {
     overflow: hidden;
 
     display: flex;
-
     justify-content: center;
-
     align-items: center;
 
     position: relative;
@@ -526,15 +441,12 @@ body {
     display: block;
 
     width: 100%;
-
     height: 100%;
 
     object-fit: cover;
 
     border: none;
-
     margin: 0;
-
     padding: 0;
 }
 
@@ -557,9 +469,7 @@ body {
     content: "✨";
 
     position: absolute;
-
     right: 5px;
-
     top: 3px;
 
     font-size: 30px;
@@ -587,9 +497,7 @@ body {
 
 .card-front h3 {
     color: white;
-
     font-size: 21px;
-
     margin-top: 15px;
 
     text-shadow:
@@ -599,11 +507,8 @@ body {
 
 .tap-text {
     color: white;
-
     font-size: 13px;
-
     margin-top: 6px;
-
     opacity: .9;
 }
 
@@ -611,8 +516,7 @@ body {
 /* BACK */
 
 .card-back {
-    transform:
-        rotateY(180deg);
+    transform: rotateY(180deg);
 
     background:
         linear-gradient(
@@ -628,11 +532,8 @@ body {
     padding: 28px 22px;
 
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
-
     align-items: center;
 
     text-align: center;
@@ -640,102 +541,74 @@ body {
 
 .back-decoration {
     font-size: 50px;
-
     margin-bottom: 15px;
 }
 
 .card-back p {
     font-size: 17px;
-
     line-height: 1.65;
-
     color: #71334f;
 }
 
 
-/* =========================================================
-   SCREEN 2 CONTINUE
-========================================================= */
+/* =====================================================
+   WISH CONTINUE
+===================================================== */
 
 #wishContinue {
     display: none;
-
-    animation:
-        buttonPop .7s ease;
+    animation: buttonPop .7s ease;
 }
 
 @keyframes buttonPop {
 
     from {
-        transform:
-            scale(0);
-
+        transform: scale(0);
         opacity: 0;
     }
 
     to {
-        transform:
-            scale(1);
-
+        transform: scale(1);
         opacity: 1;
     }
 }
 
 
-/* =========================================================
+/* =====================================================
    SCREEN 3 - GIFT
-========================================================= */
+===================================================== */
 
 .gift-content {
-    width:
-        min(
-            760px,
-            95vw
-        );
-
+    width: min(760px,95vw);
     min-height: 90vh;
 
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
-
     align-items: center;
 }
 
 .gift-area {
     height: 380px;
-
     width: 100%;
 
     display: flex;
-
     justify-content: center;
-
     align-items: flex-end;
 }
 
 .gift-box {
     width: 220px;
-
     height: 170px;
 
     position: relative;
-
     cursor: pointer;
 
-    transform:
-        translateY(350px);
+    transform: translateY(350px);
 
     animation:
         giftRise 2s
-        cubic-bezier(
-            .2,
-            .8,
-            .2,
-            1
-        )
+        cubic-bezier(.2,.8,.2,1)
         forwards;
 
     filter:
@@ -748,28 +621,23 @@ body {
 @keyframes giftRise {
 
     0% {
-        transform:
-            translateY(350px);
+        transform: translateY(350px);
     }
 
     75% {
-        transform:
-            translateY(-12px);
+        transform: translateY(-12px);
     }
 
     100% {
-        transform:
-            translateY(0);
+        transform: translateY(0);
     }
 }
 
 .gift-body {
     position: absolute;
-
     bottom: 0;
 
     width: 100%;
-
     height: 130px;
 
     background:
@@ -786,14 +654,9 @@ body {
     position: absolute;
 
     top: 5px;
-
     left: -12px;
 
-    width:
-        calc(
-            100% + 24px
-        );
-
+    width: calc(100% + 24px);
     height: 42px;
 
     background:
@@ -804,7 +667,6 @@ body {
         );
 
     border-radius: 8px;
-
     z-index: 3;
 }
 
@@ -812,7 +674,6 @@ body {
     position: absolute;
 
     width: 35px;
-
     height: 100%;
 
     left: 50%;
@@ -829,7 +690,6 @@ body {
     position: absolute;
 
     width: 100%;
-
     height: 25px;
 
     top: 15px;
@@ -843,7 +703,6 @@ body {
     position: absolute;
 
     top: -35px;
-
     left: 50%;
 
     transform:
@@ -877,18 +736,14 @@ body {
 }
 
 
-/* =========================================================
+/* =====================================================
    BIRTHDAY NOTE
-========================================================= */
+===================================================== */
 
 .note {
     display: none;
 
-    width:
-        min(
-            760px,
-            94vw
-        );
+    width: min(760px,94vw);
 
     max-height: 65vh;
 
@@ -933,24 +788,17 @@ body {
 
 .note h2 {
     text-align: center;
-
     color: #c31961;
-
     margin-bottom: 20px;
 }
 
 
-/* =========================================================
-   SCREEN 4 - CAKE
-========================================================= */
+/* =====================================================
+   SCREEN 4 - GIF CAKE
+===================================================== */
 
 .cake-content {
-    width:
-        min(
-            750px,
-            95vw
-        );
-
+    width: min(750px,95vw);
     text-align: center;
 }
 
@@ -963,263 +811,115 @@ body {
         );
 
     color: #a31655;
-
     margin-bottom: 10px;
 }
 
 .cake-subtitle {
     font-size: 18px;
-
     color: #843652;
-
-    margin-bottom: 15px;
+    margin-bottom: 20px;
 }
 
 
-/* CAKE AREA */
+/* =====================================================
+   CAKE GIF
+===================================================== */
 
-.cake-wrapper {
+.cake-gif-wrapper {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     position: relative;
 
-    width: 390px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
 
-    height: 320px;
+.cake-gif {
+    width: min(430px,80vw);
 
-    margin: 0 auto;
+    max-height: 390px;
+
+    object-fit: contain;
+
+    border-radius: 25px;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+
+    filter:
+        drop-shadow(
+            0 20px 25px
+            rgba(130,20,70,.2)
+        );
+
+    animation:
+        cakeAppear 1.2s
+        ease;
+}
+
+@keyframes cakeAppear {
+
+    0% {
+        opacity: 0;
+        transform:
+            translateY(80px)
+            scale(.7);
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =====================================================
+   CUT LINE
+===================================================== */
+
+.cut-area {
+    width: min(430px,85vw);
+
+    margin:
+        0 auto;
+
+    position: relative;
+
+    height: 55px;
 
     display: flex;
 
     justify-content: center;
 
-    align-items: flex-end;
+    align-items: center;
 }
-
-
-/* =========================================================
-   CAKE
-========================================================= */
-
-.cake {
-    position: relative;
-
-    width: 290px;
-
-    height: 210px;
-
-    transition:
-        transform .5s ease;
-}
-
-
-/* CAKE PIECES */
-
-.cake-piece {
-    position: absolute;
-
-    top: 0;
-
-    width: 50%;
-
-    height: 100%;
-
-    overflow: hidden;
-
-    transition:
-        transform 1.2s
-        cubic-bezier(
-            .2,
-            .8,
-            .2,
-            1
-        );
-}
-
-.cake-left {
-    left: 0;
-
-    transform-origin:
-        right center;
-
-    border-radius:
-        20px 0 0 12px;
-}
-
-.cake-right {
-    right: 0;
-
-    transform-origin:
-        left center;
-
-    border-radius:
-        0 20px 12px 0;
-}
-
-
-/* CAKE LAYERS */
-
-.cake-layer {
-    position: absolute;
-
-    left: 0;
-
-    width: 290px;
-
-    border-radius:
-        20px;
-}
-
-.layer-bottom {
-    bottom: 0;
-
-    height: 100px;
-
-    background:
-        linear-gradient(
-            #e86b91,
-            #c83b68
-        );
-}
-
-.layer-middle {
-    bottom: 75px;
-
-    height: 85px;
-
-    background:
-        linear-gradient(
-            #ff9abb,
-            #e95d8b
-        );
-}
-
-.layer-top {
-    bottom: 140px;
-
-    height: 65px;
-
-    background:
-        linear-gradient(
-            #ffd1df,
-            #ff8fb4
-        );
-
-    border-radius:
-        50%;
-}
-
-
-/* =========================================================
-   CANDLE
-========================================================= */
-
-.candle {
-    position: absolute;
-
-    width: 15px;
-
-    height: 65px;
-
-    background:
-        repeating-linear-gradient(
-            45deg,
-            #fff,
-            #fff 7px,
-            #ff4f91 7px,
-            #ff4f91 14px
-        );
-
-    bottom: 195px;
-
-    left: 50%;
-
-    transform:
-        translateX(-50%);
-
-    border-radius: 5px;
-
-    z-index: 20;
-}
-
-.flame {
-    position: absolute;
-
-    bottom: 258px;
-
-    left: 50%;
-
-    transform:
-        translateX(-50%);
-
-    font-size: 40px;
-
-    z-index: 21;
-
-    animation:
-        flame .8s
-        infinite alternate;
-}
-
-@keyframes flame {
-
-    from {
-        transform:
-            translateX(-50%)
-            scale(1);
-    }
-
-    to {
-        transform:
-            translateX(-50%)
-            scale(1.15);
-    }
-}
-
-
-/* STRAWBERRIES */
-
-.cake-decoration {
-    position: absolute;
-
-    bottom: 50px;
-
-    left: 20px;
-
-    font-size: 30px;
-
-    z-index: 25;
-}
-
-.cake-decoration.right {
-    left: auto;
-
-    right: 20px;
-}
-
-
-/* =========================================================
-   DOTTED CUT LINE
-========================================================= */
 
 .cut-line {
-    width: 280px;
-
-    height: 0;
+    width: 100%;
 
     border-top:
-        4px dashed white;
+        4px dashed
+        #a71959;
 
-    position: absolute;
-
-    bottom: 125px;
-
-    left: 50%;
-
-    transform:
-        translateX(-50%);
-
-    z-index: 40;
+    position: relative;
 
     cursor: grab;
+
+    touch-action: none;
+
+    transition:
+        transform .2s;
+}
+
+.cut-line:active {
+    cursor: grabbing;
 }
 
 .cut-line::before {
@@ -1228,7 +928,7 @@ body {
 
     position: absolute;
 
-    top: -30px;
+    top: -34px;
 
     left: 50%;
 
@@ -1242,188 +942,57 @@ body {
     font-weight: bold;
 
     color: #a31655;
+
+    background:
+        rgba(255,255,255,.65);
+
+    padding:
+        5px 12px;
+
+    border-radius: 20px;
 }
 
 
-/* =========================================================
-   AFTER CUT
-========================================================= */
+/* =====================================================
+   CAKE AFTER CUT
+===================================================== */
 
-.cake.cut .cake-left {
-    transform:
-        translateX(-80px)
-        rotate(-8deg);
-}
-
-.cake.cut .cake-right {
-    transform:
-        translateX(80px)
-        rotate(8deg);
-}
-
-
-/* CANDLE */
-
-.cake.cut .candle {
+.cake-gif.cut {
     animation:
-        candleFly 1.2s ease forwards;
+        cakeCut .8s
+        ease forwards;
 }
 
-@keyframes candleFly {
+@keyframes cakeCut {
 
     0% {
         transform:
-            translateX(-50%)
-            translateY(0)
-            rotate(0deg);
-
-        opacity: 1;
-    }
-
-    100% {
-        transform:
-            translateX(-50%)
-            translateY(-100px)
-            rotate(15deg);
-
-        opacity: 0;
-    }
-}
-
-
-/* FLAME */
-
-.cake.cut .flame {
-    animation:
-        flameDisappear .6s ease forwards;
-}
-
-@keyframes flameDisappear {
-
-    0% {
-        transform:
-            translateX(-50%)
             scale(1);
-
-        opacity: 1;
-    }
-
-    100% {
-        transform:
-            translateX(-50%)
-            scale(2);
-
-        opacity: 0;
-    }
-}
-
-
-/* STRAWBERRIES */
-
-.cake.cut .cake-decoration {
-    animation:
-        strawberryLeft 1.2s ease forwards;
-}
-
-.cake.cut
-.cake-decoration.right {
-    animation:
-        strawberryRight 1.2s ease forwards;
-}
-
-@keyframes strawberryLeft {
-
-    0% {
-        transform:
-            translate(0,0)
-            rotate(0);
-    }
-
-    100% {
-        transform:
-            translate(-75px,-30px)
-            rotate(-30deg);
-    }
-}
-
-@keyframes strawberryRight {
-
-    0% {
-        transform:
-            translate(0,0)
-            rotate(0);
-    }
-
-    100% {
-        transform:
-            translate(75px,-30px)
-            rotate(30deg);
-    }
-}
-
-
-/* =========================================================
-   CAKE GLOW
-========================================================= */
-
-.cake-wrapper::before {
-    content: "✨";
-
-    position: absolute;
-
-    left: 50%;
-
-    top: 50%;
-
-    transform:
-        translate(-50%,-50%)
-        scale(0);
-
-    font-size: 130px;
-
-    opacity: 0;
-
-    pointer-events: none;
-
-    z-index: 0;
-}
-
-.cake-wrapper.celebrate::before {
-    animation:
-        cakeGlow 1.5s ease forwards;
-}
-
-@keyframes cakeGlow {
-
-    0% {
-        transform:
-            translate(-50%,-50%)
-            scale(0);
-
-        opacity: 0;
     }
 
     40% {
         transform:
-            translate(-50%,-50%)
-            scale(1.2);
+            scale(1.08)
+            rotate(-2deg);
+    }
 
-        opacity: 1;
+    70% {
+        transform:
+            scale(.97)
+            rotate(2deg);
     }
 
     100% {
         transform:
-            translate(-50%,-50%)
-            scale(1.8);
-
-        opacity: 0;
+            scale(1.02);
+            opacity: .9;
     }
 }
 
 
-/* =========================================================
+/* =====================================================
    CAKE MESSAGE
-========================================================= */
+===================================================== */
 
 .cake-message {
     display: none;
@@ -1440,12 +1009,7 @@ body {
 
     animation:
         birthdayPop 1s
-        cubic-bezier(
-            .2,
-            .8,
-            .2,
-            1
-        );
+        cubic-bezier(.2,.8,.2,1);
 }
 
 @keyframes birthdayPop {
@@ -1476,9 +1040,9 @@ body {
 }
 
 
-/* =========================================================
+/* =====================================================
    CONFETTI
-========================================================= */
+===================================================== */
 
 .confetti {
     position: fixed;
@@ -1506,16 +1070,12 @@ body {
 }
 
 
-/* =========================================================
+/* =====================================================
    SCREEN 5
-========================================================= */
+===================================================== */
 
 .final-content {
-    width:
-        min(
-            1150px,
-            96vw
-        );
+    width: min(1150px,96vw);
 
     max-height: 95vh;
 
@@ -1626,9 +1186,9 @@ body {
 }
 
 
-/* =========================================================
+/* =====================================================
    MOBILE
-========================================================= */
+===================================================== */
 
 @media (max-width:800px) {
 
@@ -1642,7 +1202,6 @@ body {
 
     .wish-card {
         width: 250px;
-
         height: 330px;
     }
 
@@ -1652,7 +1211,6 @@ body {
 
     .divider {
         width: 80%;
-
         height: 4px;
 
         border-left: none;
@@ -1677,13 +1235,11 @@ body {
 
     .wish-card {
         width: 230px;
-
         height: 305px;
     }
 
     .meme-frame {
         width: 175px;
-
         height: 175px;
     }
 
@@ -1697,33 +1253,30 @@ body {
 
     .note {
         padding: 22px;
-
         font-size: 15px;
     }
 
-    .cake-wrapper {
-        transform:
-            scale(.85);
+    .cake-gif {
+        width: min(350px,85vw);
+        max-height: 320px;
+    }
 
-        margin-top: -20px;
-
-        margin-bottom: -20px;
+    .cake-title {
+        font-size: 35px;
     }
 }
 
 
-/* =========================================================
+/* =====================================================
    SCROLLBAR
-========================================================= */
+===================================================== */
 
 ::-webkit-scrollbar {
     width: 8px;
 }
 
 ::-webkit-scrollbar-thumb {
-    background:
-        #e65b91;
-
+    background: #e65b91;
     border-radius: 10px;
 }
 
@@ -1739,7 +1292,6 @@ body {
 ===================================================== -->
 
 <div id="emojiContainer"></div>
-
 
 
 <!-- =====================================================
@@ -1811,7 +1363,6 @@ body {
 
                 <div class="card-inner">
 
-
                     <div class="card-front">
 
                         <span class="card-number">
@@ -1822,8 +1373,7 @@ body {
 
                             <img
                                 src="./meme1.gif"
-                                alt=""
-                                draggable="false">
+                                alt="Cute kitten meme">
 
                         </div>
 
@@ -1832,7 +1382,7 @@ body {
                         </h3>
 
                         <div class="tap-text">
-                            Tap the meme to reveal ✨
+                            Tap to reveal ✨
                         </div>
 
                     </div>
@@ -1847,7 +1397,8 @@ body {
                         <p>
                             May God bless you with every
                             happiness in the world and fill
-                            your life with endless joy and love. 💕✨
+                            your life with endless joy and love.
+                            💕✨
                         </p>
 
                     </div>
@@ -1866,7 +1417,6 @@ body {
 
                 <div class="card-inner">
 
-
                     <div class="card-front">
 
                         <span class="card-number">
@@ -1877,8 +1427,7 @@ body {
 
                             <img
                                 src="./meme2.gif"
-                                alt=""
-                                draggable="false">
+                                alt="Cute kitten meme">
 
                         </div>
 
@@ -1887,7 +1436,7 @@ body {
                         </h3>
 
                         <div class="tap-text">
-                            Tap the meme to reveal ✨
+                            Tap to reveal ✨
                         </div>
 
                     </div>
@@ -1921,7 +1470,6 @@ body {
 
                 <div class="card-inner">
 
-
                     <div class="card-front">
 
                         <span class="card-number">
@@ -1932,8 +1480,7 @@ body {
 
                             <img
                                 src="./meme3.gif"
-                                alt=""
-                                draggable="false">
+                                alt="Cute kitten meme">
 
                         </div>
 
@@ -1942,7 +1489,7 @@ body {
                         </h3>
 
                         <div class="tap-text">
-                            Tap the meme to reveal ✨
+                            Tap to reveal ✨
                         </div>
 
                     </div>
@@ -1957,7 +1504,8 @@ body {
                         <p>
                             May you find the best partner in your
                             life, someone who always keeps you happy
-                            and brings endless joy into your life. 💕✨
+                            and brings endless joy into your life.
+                            💕✨
                         </p>
 
                     </div>
@@ -1995,7 +1543,6 @@ body {
 
     <div class="gift-content">
 
-
         <div class="gift-area">
 
             <div
@@ -2029,7 +1576,6 @@ body {
         </div>
 
 
-
         <div
             class="note glass"
             id="birthdayNote">
@@ -2046,31 +1592,30 @@ body {
 
             <p>
                 I honestly don’t know how to put into words how
-                special you are to me. You’re not just my best
-                friend, you’re someone who makes my life happier
-                just by being a part of it. From our stupid fights
-                and endless teasing to those random conversations
-                and unforgettable memories, every moment with you
-                is precious to me. 🫶🏻✨
+                special you are to me. You’re not just my best friend,
+                you’re someone who makes my life happier just by being
+                a part of it. From our stupid fights and endless teasing
+                to those random conversations and unforgettable memories,
+                every moment with you is precious to me. 🫶🏻✨
             </p>
 
             <br>
 
             <p>
-                On your special day, I just want you to know that
-                I’ll always be there for you—whether you need
-                someone to laugh with, cry with, or simply annoy.
-                😂💞 I hope this new year of your life brings you
-                everything you deserve: lots of happiness, success,
-                peace, love, and countless reasons to smile.
+                On your special day, I just want you to know that I’ll
+                always be there for you—whether you need someone to
+                laugh with, cry with, or simply annoy. 😂💞 I hope this
+                new year of your life brings you everything you deserve:
+                lots of happiness, success, peace, love, and countless
+                reasons to smile.
             </p>
 
             <br>
 
             <p>
-                Never change the beautiful person you are.
-                Keep smiling, keep shining, and keep being my
-                crazy pyaari bestie. 🥹💕
+                Never change the beautiful person you are. Keep smiling,
+                keep shining, and keep being my crazy pyaari bestie.
+                🥹💕
             </p>
 
             <br>
@@ -2109,6 +1654,7 @@ body {
 
 <!-- =====================================================
      SCREEN 4
+     CAKE IS meme4.gif
 ===================================================== -->
 
 <section
@@ -2126,95 +1672,34 @@ body {
         </p>
 
 
-        <div
-            class="cake-wrapper"
-            id="cakeWrapper">
+        <!-- CAKE GIF -->
 
+        <div class="cake-gif-wrapper">
+
+            <img
+                src="./meme4.gif"
+                class="cake-gif"
+                id="cakeGif"
+                alt="Birthday cake animation"
+                draggable="false">
+
+        </div>
+
+
+        <!-- SLIDE AREA -->
+
+        <div class="cut-area">
 
             <div
-                class="cake"
-                id="cake">
-
-
-                <!-- LEFT HALF -->
-
-                <div class="cake-piece cake-left">
-
-                    <div
-                        class="cake-layer layer-bottom">
-                    </div>
-
-                    <div
-                        class="cake-layer layer-middle">
-                    </div>
-
-                    <div
-                        class="cake-layer layer-top">
-                    </div>
-
-                </div>
-
-
-                <!-- RIGHT HALF -->
-
-                <div class="cake-piece cake-right">
-
-                    <div
-                        class="cake-layer layer-bottom">
-                    </div>
-
-                    <div
-                        class="cake-layer layer-middle">
-                    </div>
-
-                    <div
-                        class="cake-layer layer-top">
-                    </div>
-
-                </div>
-
-
-                <!-- CANDLE -->
-
-                <div
-                    class="candle"
-                    id="candle">
-                </div>
-
-                <div
-                    class="flame"
-                    id="flame">
-
-                    🔥
-
-                </div>
-
-
-                <!-- STRAWBERRIES -->
-
-                <div class="cake-decoration">
-                    🍓
-                </div>
-
-                <div
-                    class="cake-decoration right">
-
-                    🍓
-
-                </div>
-
-
-                <!-- CUT LINE -->
-
-                <div
-                    class="cut-line"
-                    id="cutLine">
-                </div>
+                class="cut-line"
+                id="cutLine">
 
             </div>
 
         </div>
 
+
+        <!-- AFTER CUT MESSAGE -->
 
         <div
             class="cake-message"
@@ -2394,9 +1879,9 @@ body {
 
 <script>
 
-/* =========================================================
+/* =====================================================
    SCREEN NAVIGATION
-========================================================= */
+===================================================== */
 
 function goToScreen(number) {
 
@@ -2432,9 +1917,9 @@ function goToScreen(number) {
 }
 
 
-/* =========================================================
+/* =====================================================
    FALLING EMOJIS
-========================================================= */
+===================================================== */
 
 const emojiContainer =
     document.getElementById(
@@ -2512,11 +1997,8 @@ function createFallingEmoji() {
 
     setTimeout(
         () => {
-
             emoji.remove();
-
         },
-
         (duration + 2) * 1000
     );
 
@@ -2529,9 +2011,9 @@ setInterval(
 );
 
 
-/* =========================================================
+/* =====================================================
    WISH CARDS
-========================================================= */
+===================================================== */
 
 let openedWishes = 0;
 
@@ -2539,17 +2021,13 @@ let openedWishes = 0;
 function openWish(card) {
 
     if (
-        card.classList.contains(
-            "open"
-        )
+        card.classList.contains("open")
     ) {
         return;
     }
 
 
-    card.classList.add(
-        "open"
-    );
+    card.classList.add("open");
 
 
     openedWishes++;
@@ -2573,9 +2051,9 @@ function openWish(card) {
 }
 
 
-/* =========================================================
+/* =====================================================
    GIFT
-========================================================= */
+===================================================== */
 
 let giftOpened = false;
 
@@ -2612,15 +2090,8 @@ function resetGift() {
     gift.style.opacity =
         "1";
 
-    gift.style.animation =
-        "none";
-
-
-    void gift.offsetWidth;
-
-
-    gift.style.animation =
-        "giftRise 2s cubic-bezier(.2,.8,.2,1) forwards";
+    gift.style.transform =
+        "translateY(0)";
 
 
     hint.style.display =
@@ -2634,6 +2105,17 @@ function resetGift() {
 
     button.style.display =
         "none";
+
+
+    gift.style.animation =
+        "none";
+
+
+    void gift.offsetWidth;
+
+
+    gift.style.animation =
+        "giftRise 2s cubic-bezier(.2,.8,.2,1) forwards";
 
 }
 
@@ -2697,16 +2179,15 @@ function openGift() {
                 "inline-block";
 
         },
-
         800
     );
 
 }
 
 
-/* =========================================================
+/* =====================================================
    CAKE CUTTING
-========================================================= */
+===================================================== */
 
 const cutLine =
     document.getElementById(
@@ -2819,9 +2300,9 @@ document.addEventListener(
 );
 
 
-/* =========================================================
+/* =====================================================
    CUT CAKE
-========================================================= */
+===================================================== */
 
 function cutCake() {
 
@@ -2835,12 +2316,7 @@ function cutCake() {
 
     const cake =
         document.getElementById(
-            "cake"
-        );
-
-    const cakeWrapper =
-        document.getElementById(
-            "cakeWrapper"
+            "cakeGif"
         );
 
     const line =
@@ -2865,21 +2341,14 @@ function cutCake() {
         "none";
 
 
-    /* Split cake */
+    /* Animate GIF slightly */
 
     cake.classList.add(
         "cut"
     );
 
 
-    /* Glow */
-
-    cakeWrapper.classList.add(
-        "celebrate"
-    );
-
-
-    /* Confetti + hearts */
+    /* Confetti */
 
     setTimeout(
         () => {
@@ -2889,12 +2358,11 @@ function cutCake() {
             createHeartExplosion();
 
         },
-
-        350
+        250
     );
 
 
-    /* Birthday message */
+    /* Message */
 
     setTimeout(
         () => {
@@ -2903,12 +2371,11 @@ function cutCake() {
                 "block";
 
         },
-
-        850
+        700
     );
 
 
-    /* Continue button */
+    /* Continue */
 
     setTimeout(
         () => {
@@ -2920,16 +2387,15 @@ function cutCake() {
                 "buttonPop .7s ease";
 
         },
-
-        1500
+        1400
     );
 
 }
 
 
-/* =========================================================
+/* =====================================================
    RESET CAKE
-========================================================= */
+===================================================== */
 
 function resetCake() {
 
@@ -2938,12 +2404,7 @@ function resetCake() {
 
     const cake =
         document.getElementById(
-            "cake"
-        );
-
-    const wrapper =
-        document.getElementById(
-            "cakeWrapper"
+            "cakeGif"
         );
 
     const line =
@@ -2967,11 +2428,6 @@ function resetCake() {
     );
 
 
-    wrapper.classList.remove(
-        "celebrate"
-    );
-
-
     line.style.display =
         "block";
 
@@ -2986,9 +2442,9 @@ function resetCake() {
 }
 
 
-/* =========================================================
+/* =====================================================
    CONFETTI
-========================================================= */
+===================================================== */
 
 function createConfetti() {
 
@@ -3062,11 +2518,8 @@ function createConfetti() {
 
         setTimeout(
             () => {
-
                 piece.remove();
-
             },
-
             5000
         );
 
@@ -3075,9 +2528,9 @@ function createConfetti() {
 }
 
 
-/* =========================================================
+/* =====================================================
    HEART EXPLOSION
-========================================================= */
+===================================================== */
 
 function createHeartExplosion() {
 
@@ -3119,22 +2572,17 @@ function createHeartExplosion() {
         heart.style.position =
             "fixed";
 
-
         heart.style.left =
             "50%";
-
 
         heart.style.top =
             "55%";
 
-
         heart.style.zIndex =
             "150";
 
-
         heart.style.pointerEvents =
             "none";
-
 
         heart.style.fontSize =
             (
@@ -3219,11 +2667,8 @@ function createHeartExplosion() {
 
         setTimeout(
             () => {
-
                 heart.remove();
-
             },
-
             2300
         );
 
@@ -3232,9 +2677,9 @@ function createHeartExplosion() {
 }
 
 
-/* =========================================================
-   DOUBLE CLICK HEART BURST
-========================================================= */
+/* =====================================================
+   DOUBLE CLICK HEART EFFECT
+===================================================== */
 
 document.addEventListener(
     "dblclick",
@@ -3259,22 +2704,17 @@ document.addEventListener(
             heart.style.position =
                 "fixed";
 
-
             heart.style.left =
                 event.clientX + "px";
-
 
             heart.style.top =
                 event.clientY + "px";
 
-
             heart.style.zIndex =
                 "999";
 
-
             heart.style.pointerEvents =
                 "none";
-
 
             heart.style.fontSize =
                 (
@@ -3327,11 +2767,8 @@ document.addEventListener(
                 ],
 
                 {
-
                     duration: 900,
-
                     easing: "ease-out"
-
                 }
 
             );
@@ -3339,11 +2776,8 @@ document.addEventListener(
 
             setTimeout(
                 () => {
-
                     heart.remove();
-
                 },
-
                 950
             );
 
